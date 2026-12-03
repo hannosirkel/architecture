@@ -31,7 +31,9 @@ languages:
       - "!**/.next/**"
       - "!**/dist/**"
       - "!**/build/**"
-    linters: [eslint]
+    # Biome stands in for eslint where TypeScript 7 rules out typescript-eslint;
+    # see standards/languages/typescript.md.
+    linters: [eslint, biome]
 
   python:
     standard: standards/languages/python.md

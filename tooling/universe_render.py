@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import textwrap
 from pathlib import Path
 
 from universe_catalogue import (
@@ -193,8 +194,18 @@ def render_habit_config(universe: Universe, name: str) -> str:
     # A language sensor is scoped to its own language. The root `files` list is
     # the union, so line-count and jscpd see everything; without these overrides
     # ruff would be handed Markdown and report thousands of parse errors.
+    #
+    # A sensor the catalogue disables for this repository is rendered disabled
+    # instead, with the catalogue's reason above it, so the file says why.
+    disabled = entry.get("disabled_habit_sensors") or {}
     for sensor, patterns in sorted(sensor_scopes.items()):
         lines.append("")
+        if sensor in disabled:
+            for line in textwrap.wrap(" ".join(str(disabled[sensor]).split()), 76):
+                lines.append(f"# {line}")
+            lines.append(f"[sensors.{sensor}]")
+            lines.append("disabled = true")
+            continue
         lines.append(f"[sensors.{sensor}]")
         lines.append("files = [")
         for pattern in patterns:

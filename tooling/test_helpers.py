@@ -48,6 +48,7 @@ class Fixture:
         extra_standards=None,
         supports_rulesets=True,
         exceptions=None,
+        disabled_habit_sensors=None,
     ):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "architecture"
@@ -88,7 +89,12 @@ class Fixture:
                 if extra_standards
                 else ""
             )
-            + (f"    exceptions:\n{exceptions}" if exceptions else ""),
+            + (f"    exceptions:\n{exceptions}" if exceptions else "")
+            + (
+                f"    disabled_habit_sensors:\n{disabled_habit_sensors}"
+                if disabled_habit_sensors
+                else ""
+            ),
             encoding="utf-8",
         )
         self.universe = cat.load(self.root)

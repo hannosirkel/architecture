@@ -48,6 +48,7 @@ KNOWN_REPO_FIELDS = frozenset(
         "supports_rulesets",
         # read by the tooling
         "direct_push",
+        "disabled_habit_sensors",
         "exceptions",
         "extra_standards",
         "governed",
@@ -107,6 +108,51 @@ class Problem:
         if self.fix:
             line += f"\n      fix: {self.fix}"
         return line
+
+
+def _disabled_habit_sensor_problems(universe, name: str, entry: dict) -> list:
+    """A disabled sensor must be one the repository's languages bring, with a reason.
+
+    Turning a coaching sensor off is a decision about one repository, so the
+    catalogue records why. A name no declared language brings is a typo that
+    would otherwise render a block habit-hooks silently ignores.
+    """
+    disabled = entry.get("disabled_habit_sensors")
+    if disabled is None:
+        return []
+    if not isinstance(disabled, dict):
+        return [
+            Problem(
+                name,
+                "bad-disabled-sensor",
+                "`disabled_habit_sensors` must map a sensor to a reason",
+            )
+        ]
+    brought = {
+        sensor
+        for language in entry.get("languages") or []
+        for sensor in (universe.languages.get(language) or {}).get("habit_sensors") or []
+    }
+    problems = []
+    for sensor, reason in sorted(disabled.items()):
+        if sensor not in brought:
+            problems.append(
+                Problem(
+                    name,
+                    "bad-disabled-sensor",
+                    f"`{sensor}` is not a sensor any of this repository's "
+                    "languages brings",
+                )
+            )
+        if not isinstance(reason, str) or not reason.strip():
+            problems.append(
+                Problem(
+                    name,
+                    "bad-disabled-sensor",
+                    f"`{sensor}` is disabled without a reason",
+                )
+            )
+    return problems
 
 
 @dataclass
@@ -259,6 +305,8 @@ def validate(universe: Universe) -> list[Problem]:
                         f"`{language}` is not defined in universe/languages.yaml",
                     )
                 )
+
+        problems.extend(_disabled_habit_sensor_problems(universe, name, entry))
 
         declared = entry.get("declared_visibility")
         if declared is not None and declared not in VISIBILITIES:
