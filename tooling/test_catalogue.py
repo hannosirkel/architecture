@@ -91,6 +91,22 @@ class CatalogueTests(unittest.TestCase):
             used.update(entry)
         self.assertEqual(set(), used - cat.KNOWN_REPO_FIELDS)
 
+    def test_a_disabled_sensor_must_be_one_the_languages_bring(self):
+        self.universe.repositories["orange"]["disabled_habit_sensors"] = {"eslint": "x"}
+        problems = [
+            p for p in cat.validate(self.universe) if p.check == "bad-disabled-sensor"
+        ]
+        self.assertEqual(1, len(problems))
+        self.assertIn("eslint", problems[0].detail)
+
+    def test_a_disabled_sensor_needs_a_reason(self):
+        self.universe.repositories["plepic"]["disabled_habit_sensors"] = {"eslint": " "}
+        problems = [
+            p for p in cat.validate(self.universe) if p.check == "bad-disabled-sensor"
+        ]
+        self.assertEqual(1, len(problems))
+        self.assertIn("without a reason", problems[0].detail)
+
     def test_unknown_profile_is_a_finding(self):
         self.universe.repositories["orange"]["profile"] = "made-up"
         checks = [p.check for p in cat.validate(self.universe)]

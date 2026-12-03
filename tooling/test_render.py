@@ -216,6 +216,22 @@ class HabitConfigTests(unittest.TestCase):
         self.assertNotIn("[sensors.ruff]", config)
         self.assertNotIn("[sensors.eslint]", config)
 
+    def test_a_catalogue_disabled_sensor_renders_disabled_with_its_reason(self):
+        """plepic lints with Biome under TypeScript 7; the eslint sensor cannot run."""
+        fixture = Fixture(
+            languages=("typescript",),
+            npm_project=True,
+            disabled_habit_sensors="      eslint: Lint is Biome here.\n",
+        )
+        self.addCleanup(fixture.close)
+        config = render.render_habit_config(fixture.universe, "example")
+        eslint_block = config.split("[sensors.eslint]")[1].split("[sensors.")[0]
+        self.assertIn("disabled = true", eslint_block)
+        self.assertNotIn("files", eslint_block)
+        self.assertIn("# Lint is Biome here.\n[sensors.eslint]", config)
+        knip_block = config.split("[sensors.knip]")[1].split("[sensors.")[0]
+        self.assertNotIn("disabled", knip_block)
+
     def test_jscpd_is_disabled_without_an_npm_project(self):
         fixture = Fixture(languages=("shell",), npm_project=False)
         self.addCleanup(fixture.close)
