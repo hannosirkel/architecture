@@ -13,7 +13,7 @@ permissions:
 jobs:
   tooling:
     name: Tooling
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
@@ -45,7 +45,7 @@ jobs:
 
   documentation:
     name: Documentation
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
@@ -76,7 +76,7 @@ jobs:
     # itself; a path filter goes blind exactly where breakage is most likely.
     # See decisions/005.
     if: github.event_name == 'push'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
@@ -109,7 +109,7 @@ jobs:
     # The shared preset is extended by every governed repository. An invalid
     # option there stops Renovate in all of them at once, with a "Fix Renovate
     # Configuration" issue and no pull requests until somebody notices.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
@@ -125,7 +125,7 @@ jobs:
 
   workflows:
     name: Workflow lint
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
@@ -149,7 +149,7 @@ jobs:
 
   secrets:
     name: Secret scan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
         # actions/checkout v7.0.1
