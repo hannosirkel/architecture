@@ -84,6 +84,16 @@
       "pinDigests": true
     },
     {
+      "description": "A tool version in an action's with: block, such as aquasecurity/trivy-action's version, is a release tag the action downloads. A commit SHA there breaks the step, and Renovate fails the branch with 'update failure'. Track the version only.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "pinDigests": false
+    },
+    {
       "description": "TypeScript has a peer-dependency range in typescript-eslint. See standards/languages/typescript.md.",
       "matchPackageNames": [
         "typescript"
