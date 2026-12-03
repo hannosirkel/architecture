@@ -522,6 +522,7 @@ class ExceptionTests(unittest.TestCase):
         }
         self.assertEqual(
             {
+                "lousydeal": {"missing-gate"},
                 "meeme": {"missing-gate"},
                 "mihkel": {"missing-gate"},
                 "servitium": {"missing-gate"},

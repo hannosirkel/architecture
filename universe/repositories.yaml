@@ -185,6 +185,24 @@ repositories:
     npm_project: true
     extra_standards: [gitops-and-deployment.md]
     supports_rulesets: true
+    exceptions:
+      missing-gate:
+        matches: "declares `typescript`"
+        reason: >-
+          typescript-eslint declares peerDependencies.typescript ">=4.8.4
+          <6.1.0" in both its latest (8.74.0) and canary (8.74.1-alpha.7)
+          releases and refuses TypeScript 7 at run time; lousydeal resolves
+          typescript@7.0.2. The operator chose Biome over holding TypeScript
+          back. Re-check when typescript-eslint accepts TypeScript 7; this
+          exception ends there, or becomes a decision to keep Biome.
+        # Biome lints with the rules translated from the ESLint config it
+        # replaced (`biome migrate eslint`); the compiler and the tests stand
+        # behind it as they do in servitium.
+        substitute:
+          - biome lint
+          - npm run typecheck
+          - npm run test:unit
+        decision: lousydeal AGENTS.md "Local exceptions"
 
   robobook:
     description: Bookkeeping workflow for Plepic Games OÜ.
