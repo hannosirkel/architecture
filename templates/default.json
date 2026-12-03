@@ -44,6 +44,18 @@
       "depNameTemplate": "gitleaks/gitleaks",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "description": "standards/security.md pins every action to a commit SHA and names its version in a comment on the line above `uses:`. Renovate's github-actions manager reads only a trailing comment, so without this it skips every pinned action and none of them ever updates.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/(workflows|actions)/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "#\\s*(?<depName>[\\w.-]+/[\\w.-]+)(?:/\\S+)?\\s+(?<currentValue>v?\\d\\S*)\\s*\\n\\s*(?:-\\s+)?uses:\\s*[\\w.-]+/[\\w.-]+(?:/\\S+)?@(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "datasourceTemplate": "github-tags",
+      "depTypeTemplate": "pinned-action"
     }
   ],
   "packageRules": [
@@ -84,6 +96,13 @@
       "pinDigests": true
     },
     {
+      "description": "Pinned actions found by the comment-above custom manager join the same group as the rest of the workflow updates.",
+      "matchDepTypes": [
+        "pinned-action"
+      ],
+      "groupName": "github actions"
+    },
+    {
       "description": "A tool version in an action's with: block, such as aquasecurity/trivy-action's version, is a release tag the action downloads. A commit SHA there breaks the step, and Renovate fails the branch with 'update failure'. Track the version only.",
       "matchManagers": [
         "github-actions"
@@ -94,7 +113,7 @@
       "pinDigests": false
     },
     {
-      "description": "TypeScript has a peer-dependency range in typescript-eslint. See standards/languages/typescript.md.",
+      "description": "A TypeScript major can break the lint gate (typescript-eslint, or Biome) and every compiler-API user. See standards/languages/typescript.md.",
       "matchPackageNames": [
         "typescript"
       ],
