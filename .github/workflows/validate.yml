@@ -118,10 +118,13 @@ jobs:
           persist-credentials: false
 
       - name: Validate the preset and this repository's own config
+        # Named files are validated as global self-hosted config unless
+        # --no-global is given, and that mode lets a global-only option in
+        # the preset through. Both files are repository config.
         run: |
           set -euo pipefail
-          npx --yes --package renovate@41.140.1 -c \
-            'renovate-config-validator --strict templates/default.json renovate.json'
+          npx --yes --package renovate@45.15.3 -c \
+            'renovate-config-validator --strict --no-global templates/default.json renovate.json'
 
   workflows:
     name: Workflow lint
