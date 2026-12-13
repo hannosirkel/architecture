@@ -31,7 +31,10 @@ None.
 | --- | --- |
 | [`scratch-hub`](./planned/scratch-hub/README.md) | Follows portal/chat; independent manual Scratch release. |
 | [`scratch-ai`](./planned/scratch-ai/README.md) | Follows Scratch hub; independent controlled AI-edit release. |
-| [`build-feedback-loop`](./planned/build-feedback-loop/README.md) | Not started. Simplify Big Build state and promote real-use failures into future checks without adding an eval platform. |
+
+Withdrawn 2026-12-13: `build-feedback-loop` moved to the operator's private planning,
+together with the related lab workflow design. Its last published version is at
+[`e913e36`](https://github.com/hannosirkel/architecture/blob/e913e36e81298ad6471fd837915b839c14c8bbbc/initiatives/planned/build-feedback-loop/README.md).
 
 ## Starting one
 
