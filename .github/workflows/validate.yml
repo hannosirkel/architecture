@@ -123,7 +123,7 @@ jobs:
         # the preset through. Both files are repository config.
         run: |
           set -euo pipefail
-          npx --yes --package renovate@45.28.4 -c \
+          npx --yes --package renovate@45.35.2 -c \
             'renovate-config-validator --strict --no-global templates/default.json renovate.json'
 
   workflows:
