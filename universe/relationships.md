@@ -101,6 +101,6 @@ hidden.
 | Repository | Why it differs |
 | --- | --- |
 | `ai-portal` | Portal/chat is published. [Current application documentation](https://github.com/hannosirkel/ai-portal/blob/main/docs/current/README.md) owns its behavior; Scratch hub and Scratch AI remain planned. |
-| `arcane` | Registered, not implemented. A proof of concept of ledger and accounting flows for three OÜ companies, comparing ERPNext with a custom build. It does not change `robobook`. |
+| `arcane` | Accounting for several companies and users. It is being rebuilt from a clean repository and is not deployed yet. It does not change `robobook`. |
 | `thesource` | A board game in development, in the `plepicgames` organisation. Its artifact is a physical prototype, so it has no image and no deployment. |
 | `entpass` | Early research. It has no deployable artifact and does not yet need application conventions. |

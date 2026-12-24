@@ -449,10 +449,9 @@ repositories:
 
   arcane:
     description: >-
-      Ledger and accounting application for three Estonian private limited
-      companies (OÜ): a Python back end with an API and MCP access, and a
-      TypeScript single-page GUI. Its proof of concept compared an ERPNext
-      adoption with a custom build.
+      Accounting application for several companies and users: a Python back end
+      with an API and MCP access, and a TypeScript web UI. It is being rebuilt
+      from a clean repository. The tag v1-final holds the earlier build.
     profile: application-private
     remote: https://github.com/hannosirkel/arcane.git
     local_path: "~/app/arcane"
@@ -463,8 +462,8 @@ repositories:
     publication_status: not-applicable
     languages: [python, typescript]
     languages_note: >-
-      Python for the back end and the proof of concept. TypeScript is declared
-      before the React front end lands, per arcane's build plan of 2026-11-19.
+      Both are declared before the code lands, per arcane's build plan in
+      docs/working/arcane-build/plan.md.
     npm_project: false
     supports_rulesets: false
     lifecycle: implementation-in-progress
@@ -508,14 +507,6 @@ notable_local_work:
   - repository: architecture
     path: initiatives/planned/scratch-ai/README.md
     status: planned
-    canonical_state: local
-  - repository: orange-inventory
-    path: docs/working/2026-08-08-legacy-vm-mail.md
-    status: in_progress
-    canonical_state: local
-  - repository: orange-inventory
-    path: docs/working/2026-08-08-legacy-vm-web.md
-    status: in_progress
     canonical_state: local
   - repository: servitium
     path: docs/working/mtg-life-counter-implementation.md
